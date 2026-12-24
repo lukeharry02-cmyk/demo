@@ -70,3 +70,50 @@ journeyClose.addEventListener('click',()=>{setJourneyOpen(false);journeyLaunch.f
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&journey.classList.contains('is-open')){setJourneyOpen(false);journeyLaunch.focus();}});
 smallJourney.addEventListener('change',()=>setJourneyOpen(false));
 setJourneyOpen(false);
+
+// The current-impact initiative changes every 5.5 seconds; manual navigation,
+// hover/focus and reduced-motion preferences keep it readable and controllable.
+const rotator=document.querySelector('.initiative-rotator');
+const initiatives=[...rotator.querySelectorAll('[data-initiative]')];
+const initiativePrev=rotator.querySelector('.initiative-prev');
+const initiativeNext=rotator.querySelector('.initiative-next');
+const initiativePause=rotator.querySelector('.initiative-pause');
+const initiativeProgress=rotator.querySelector('.initiative-progress span');
+const initiativeStatus=rotator.querySelector('#initiative-status');
+let currentInitiative=0, elapsed=0, previousTick=performance.now(), manualPaused=reducedMotion.matches, hovered=false, focused=false;
+const interval=5500;
+function showInitiative(index,announce=false){
+  currentInitiative=(index+initiatives.length)%initiatives.length;
+  initiatives.forEach((slide,i)=>slide.hidden=i!==currentInitiative);
+  elapsed=0;initiativeProgress.style.width='0%';
+  if(announce)initiativeStatus.textContent=initiatives[currentInitiative].innerText;
+}
+function syncInitiativePause(){
+  initiativePause.textContent=manualPaused?'▶':'Ⅱ';
+  initiativePause.setAttribute('aria-pressed',String(manualPaused));
+  initiativePause.setAttribute('aria-label',manualPaused?'Resume rotating initiatives':'Pause rotating initiatives');
+}
+syncInitiativePause();
+initiativePrev.addEventListener('click',()=>showInitiative(currentInitiative-1,true));
+initiativeNext.addEventListener('click',()=>showInitiative(currentInitiative+1,true));
+initiativePause.addEventListener('click',()=>{manualPaused=!manualPaused;syncInitiativePause();});
+rotator.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hovered=true;});
+rotator.addEventListener('pointerleave',()=>hovered=false);
+rotator.addEventListener('focusin',()=>focused=true);
+rotator.addEventListener('focusout',e=>{if(!rotator.contains(e.relatedTarget))focused=false;});
+let swipeStart=null;
+rotator.addEventListener('touchstart',e=>{swipeStart=e.touches[0].clientX;},{passive:true});
+rotator.addEventListener('touchend',e=>{if(swipeStart!==null){const delta=e.changedTouches[0].clientX-swipeStart;if(Math.abs(delta)>40)showInitiative(currentInitiative+(delta<0?1:-1),true);swipeStart=null;}},{passive:true});
+reducedMotion.addEventListener('change',e=>{if(e.matches){manualPaused=true;syncInitiativePause();}});
+function tickInitiatives(now){
+  const active=journey.querySelector('.milestone.active #journey-today')!==null&&!journey.inert;
+  if(active&&!document.hidden&&!manualPaused&&!hovered&&!focused){
+    elapsed+=Math.min(now-previousTick,100);
+    if(elapsed>=interval)showInitiative(currentInitiative+1);
+    initiativeProgress.style.width=(elapsed/interval*100)+'%';
+  }
+  previousTick=now;
+  requestAnimationFrame(tickInitiatives);
+}
+requestAnimationFrame(tickInitiatives);
+motionToggle.addEventListener('click',()=>hero.classList.toggle('motion-paused',leafLayer.classList.contains('paused')));
