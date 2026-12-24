@@ -56,3 +56,28 @@ h1:hover .image-title{background-image:linear-gradient(110deg,#17231d79,#17231d3
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .veil{background:linear-gradient(180deg,rgba(230,235,222,.78) 0%,rgba(230,235,222,.49) 80px,rgba(239,243,231,.12) 28%,transparent 50%),linear-gradient(0deg,rgba(222,231,217,.17),transparent 14%)}
+
+/* Soft environmental animation, separate from the image and content. */
+.falling-leaves{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+.hero-content{position:relative;z-index:1}
+.falling-leaf{position:absolute;top:-60px;left:var(--x);width:var(--size);height:var(--size);opacity:0;animation:leaf-fall var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
+.falling-leaf img{display:block;width:100%;height:100%;object-fit:contain;filter:var(--tint) drop-shadow(0 1px 1px #10241529);animation:leaf-tumble var(--flutter) ease-in-out var(--delay) infinite alternate;will-change:transform}
+@keyframes leaf-fall{
+  0%{transform:translate3d(0,-15px,0);opacity:0}
+  9%{opacity:var(--opacity)}
+  27%{transform:translate3d(calc(var(--drift) * .32 - 13px),24vh,0)}
+  52%{transform:translate3d(calc(var(--drift) * .52 + 16px),48vh,0)}
+  77%{transform:translate3d(calc(var(--drift) * .82 - 12px),73vh,0);opacity:var(--opacity)}
+  100%{transform:translate3d(var(--drift),calc(100vh + 110px),0);opacity:0}
+}
+@keyframes leaf-tumble{
+  0%{transform:rotate(var(--rotation)) rotateY(-32deg) rotateX(25deg)}
+  50%{transform:rotate(calc(var(--rotation) + 65deg)) rotateY(45deg) rotateX(-22deg)}
+  100%{transform:rotate(calc(var(--rotation) + 150deg)) rotateY(-56deg) rotateX(18deg)}
+}
+.falling-leaves.paused .falling-leaf,.falling-leaves.paused .falling-leaf img{animation-play-state:paused}
+.motion-toggle{position:absolute;z-index:2;bottom:16px;right:20px;border:1px solid #ffffff5c;border-radius:6px;padding:6px 10px;background:#20382d86;color:#fff;font:400 12px Inter,Arial,sans-serif;cursor:pointer}
+.motion-toggle:hover{background:#20382dc9}
+.motion-toggle[hidden]{display:none}
+@media(max-width:480px){.motion-toggle{bottom:10px;right:10px;font-size:11px}.falling-leaf{width:calc(var(--size) * .72);height:calc(var(--size) * .72)}}
+@media(prefers-reduced-motion:reduce){.falling-leaves,.motion-toggle{display:none!important}}
