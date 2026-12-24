@@ -37,3 +37,36 @@ motionToggle.addEventListener('click',()=>{
 });
 reducedMotion.addEventListener('change',buildLeaves);
 buildLeaves();
+
+// Clickable milestones, with a compact tap-to-expand panel on small screens.
+const journey=document.querySelector('.journey');
+const journeyLaunch=document.querySelector('.journey-launch');
+const journeyClose=document.querySelector('.journey-close');
+const milestoneButtons=[...document.querySelectorAll('.milestone-trigger')];
+const smallJourney=matchMedia('(max-width:1180px)');
+function selectMilestone(index, focus=false){
+  milestoneButtons.forEach((button,i)=>{
+    const active=i===index;
+    button.setAttribute('aria-expanded',String(active));
+    button.closest('.milestone').classList.toggle('active',active);
+    document.getElementById(button.getAttribute('aria-controls')).inert=!active;
+    if(active&&focus)button.focus();
+  });
+}
+milestoneButtons.forEach((button,index)=>{
+  button.addEventListener('click',()=>selectMilestone(index));
+  button.addEventListener('keydown',event=>{
+    const offset=event.key==='ArrowDown'||event.key==='ArrowRight'?1:event.key==='ArrowUp'||event.key==='ArrowLeft'?-1:0;
+    if(offset){event.preventDefault();selectMilestone((index+offset+milestoneButtons.length)%milestoneButtons.length,true);}
+  });
+});
+function setJourneyOpen(open){
+  journey.classList.toggle('is-open',open);
+  journeyLaunch.setAttribute('aria-expanded',String(open));
+  journey.inert=smallJourney.matches&&!open;
+}
+journeyLaunch.addEventListener('click',()=>setJourneyOpen(journeyLaunch.getAttribute('aria-expanded')!=='true'));
+journeyClose.addEventListener('click',()=>{setJourneyOpen(false);journeyLaunch.focus();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&journey.classList.contains('is-open')){setJourneyOpen(false);journeyLaunch.focus();}});
+smallJourney.addEventListener('change',()=>setJourneyOpen(false));
+setJourneyOpen(false);
