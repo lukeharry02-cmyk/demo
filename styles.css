@@ -119,3 +119,49 @@ h1:hover .image-title{background-image:linear-gradient(110deg,#17231d79,#17231d3
 }
 @media(max-width:480px){.journey-launch{right:10px;bottom:42px}.journey{right:10px;bottom:103px;width:min(300px,calc(100% - 20px));padding:17px 18px}}
 @media(prefers-reduced-motion:reduce){.journey,.journey-list::after{animation:none!important}.milestone-panel,.journey{transition:none!important}}
+
+/* Happy Faces logo palette: sampled brand colors and contrast-safe accents. */
+:root{
+  --brand-blue:#1694CB;
+  --brand-pink:#DE3160;
+  --brand-mint:#D4F7F5;
+  --brand-offwhite:#F5F9F6;
+  --brand-teal:#285059;
+  --brand-pink-dark:#B23153;
+  --brand-blue-dark:#2B7590;
+  --ink:#193942;
+}
+body{background:var(--brand-offwhite)}
+.hero{background:#d8e7e4}
+.header{padding-top:10px;padding-bottom:10px}
+.brand-logo{display:block;width:90px;height:75px;object-fit:contain;border-radius:8px;box-shadow:0 2px 9px #244b5012}
+.nav a{color:var(--ink)}
+.nav a:hover,.nav a[aria-current]{color:var(--brand-pink-dark)}
+.top-donate,.primary{background:var(--brand-pink-dark);color:#fff}
+.top-donate:hover,.primary:hover{background:#912746}
+.secondary{background:#d4f7f5d1;border-color:var(--brand-blue-dark);color:#204d5a}
+.secondary:hover{background:#d4f7f5;color:#153e4c}
+h1{color:var(--ink)}
+.image-title{color:var(--ink)}
+.description{color:var(--brand-teal)}
+a:focus-visible,button:focus-visible{outline-color:var(--brand-blue-dark)}
+.journey{background:linear-gradient(145deg,#f5f9f6ed,#d4f7f5dc);border-color:#f5f9f6d9;box-shadow:0 12px 35px #28505924}
+.journey-kicker{color:var(--brand-blue-dark)}
+.journey h2{color:var(--brand-teal)}
+.journey-list::before{background:#8fc3d1}
+.journey-list::after{background:linear-gradient(var(--brand-blue),var(--brand-pink))}
+.milestone-trigger{color:var(--ink)}
+.milestone-trigger::before{background:var(--brand-mint);border-color:var(--brand-blue-dark)}
+.milestone.active .milestone-trigger::before{background:var(--brand-pink);border-color:var(--brand-pink-dark);box-shadow:0 0 0 4px #de316022}
+.milestone-year{color:var(--brand-blue-dark)}
+.milestone.active .milestone-year,.milestone.active .milestone-summary{color:var(--brand-pink-dark)}
+.milestone-trigger:hover .milestone-summary{color:var(--brand-blue-dark)}
+.milestone-marker{border-color:var(--brand-blue-dark)}
+.milestone-panel p{color:var(--brand-teal)}
+.milestone-panel a{color:var(--brand-blue-dark)}
+.journey-launch{background:#d4f7f5eb;color:var(--brand-teal)}
+.journey-chevron{border-color:var(--brand-blue-dark)}
+.journey-close{color:var(--brand-teal);border-color:#2b75906e}
+.motion-toggle,.photo-credit{background:#285059a3}
+@media(max-width:810px){.header{padding-top:10px;padding-bottom:10px}.brand-logo{width:76px;height:63px}.nav{background:var(--brand-offwhite)}.menu-toggle{border-color:#2b759075;background:#d4f7f5b0}.menu-toggle span{background:var(--brand-teal)}}
+@media(max-width:480px){.brand-logo{width:66px;height:55px}.header{padding-top:10px;padding-bottom:10px}}
